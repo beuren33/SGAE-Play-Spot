@@ -112,8 +112,7 @@ public class AdminController {
         Alert confirmacao = new Alert(Alert.AlertType.CONFIRMATION);
         confirmacao.setTitle("Confirmação");
         confirmacao.setContentText("Excluir este cliente?");
-        confirmacao.showAndWait().ifPresent(resposta -> {
-            if (resposta == ButtonType.OK) {
+        if (confirmacao.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {{
                 try {
                     usuarioDAO.excluir(cliente.getId());
                     carregarDados();
@@ -122,7 +121,7 @@ public class AdminController {
                     mostrarMensagem("Erro", "Erro ao excluir!", Alert.AlertType.ERROR);
                 }
             }
-        });
+        }
     }
 
     @FXML
@@ -137,8 +136,8 @@ public class AdminController {
         confirmacao.setTitle("Confirmação");
         confirmacao.setContentText("Excluir esta reserva?");
 
-        confirmacao.showAndWait().ifPresent(resposta -> {
-            if (resposta == ButtonType.OK) {
+        if (confirmacao.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK){
+            {
                 try {
                     reservaDAO.excluir(reserva.getId());
                     carregarDados();
@@ -147,7 +146,7 @@ public class AdminController {
                     mostrarMensagem("Erro", "Erro ao excluir!", Alert.AlertType.ERROR);
                 }
             }
-        });
+        };
     }
 
     @FXML
@@ -162,8 +161,7 @@ public class AdminController {
         confirmacao.setTitle("Confirmação");
         confirmacao.setContentText("Excluir esta quadra?");
 
-        confirmacao.showAndWait().ifPresent(resposta -> {
-            if (resposta == ButtonType.OK) {
+        if (confirmacao.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK){{
                 try {
                     quadraDAO.excluir(quadra.getId());
                     carregarDados();
@@ -172,7 +170,7 @@ public class AdminController {
                     mostrarMensagem("Erro", "Erro ao excluir!", Alert.AlertType.ERROR);
                 }
             }
-        });
+        };
     }
 
     @FXML

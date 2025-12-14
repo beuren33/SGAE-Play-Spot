@@ -16,7 +16,6 @@ public class Usuario {
         ADMIN, CLIENTE;
     }
 
-
     public Usuario() {}
 
     public Usuario(String nome, String email, String senha, TipoUsuario tipo) {
