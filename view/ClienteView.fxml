@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="rootPane" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="controller.ClienteController">
+    <center>
+        <TabPane fx:id="tabPanePrincipal" tabClosingPolicy="UNAVAILABLE">
+
+            <Tab fx:id="tabInicio" text="Início">
+                <ScrollPane fitToWidth="true">
+                    <VBox alignment="CENTER" prefHeight="566.0" prefWidth="786.0" spacing="20">
+                  <ImageView fitHeight="188.0" fitWidth="190.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/Play-Spot.png" />
+                     </image>
+                  </ImageView>
+                      <Label fx:id="labelUsuario" prefHeight="37.0" prefWidth="143.0" style="-fx-font-size: 14;" text="Bem-vindo, Cliente" />
+
+                        <HBox alignment="CENTER" spacing="20">
+                            <VBox alignment="CENTER" prefHeight="80.0" prefWidth="150.0" spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                                <Label style="-fx-font-size: 30;" text="📋" />
+                                <Label style="-fx-font-weight: bold;" text="Minhas Reservas" />
+                                <Button onAction="#irParaMinhasReservas" style="-fx-background-color: #1F64BF; -fx-font-weight: bold;" text="Acessar" textFill="#fcfafa" />
+                            </VBox>
+
+                            <VBox alignment="CENTER" prefHeight="80.0" prefWidth="150.0" spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                                <Label style="-fx-font-size: 30;" text="➕" />
+                                <Label style="-fx-font-weight: bold;" text="Nova Reserva" />
+                                <Button onAction="#irParaNovaReserva" style="-fx-background-color: #1F64BF; -fx-font-weight: bold;" text="Acessar" textFill="#fcfafa" />
+                            </VBox>
+
+                            <VBox alignment="CENTER" prefHeight="80.0" prefWidth="150.0" spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 10;">
+                                <Label style="-fx-font-size: 30;" text="👤" />
+                                <Label style="-fx-font-weight: bold;" text="Meu Perfil" />
+                                <Button onAction="#irParaMeuPerfil" style="-fx-background-color: #1F64BF; -fx-font-weight: bold;" text="Acessar" textFill="#fcfafa" />
+                            </VBox>
+                        </HBox>
+                  <padding>
+                     <Insets bottom="40.0" left="40.0" right="40.0" />
+                  </padding>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <Tab fx:id="tabMinhasReservas" text="Minhas Reservas">
+                <VBox spacing="15" style="-fx-padding: 20;">
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Minhas Reservas" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button onAction="#atualizarMinhasReservas" style="-fx-background-color: #3498db; -fx-text-fill: white;" text="🔄 Atualizar" />
+                    </HBox>
+
+                    <TableView fx:id="tabelaReservas" prefHeight="400">
+                        <columns>
+                            <TableColumn fx:id="colReservaId" prefWidth="150" text="ID" />
+                            <TableColumn fx:id="colReservaQuadra" prefWidth="150" text="Quadra" />
+                            <TableColumn fx:id="colReservaData" prefWidth="100" text="Data" />
+                            <TableColumn fx:id="colReservaHorario" prefWidth="100" text="Horário" />
+                            <TableColumn fx:id="colReservaStatus" prefWidth="100" text="Status" />
+                            <TableColumn fx:id="colReservaValor" prefWidth="80" text="Valor" />
+                        </columns>
+                    </TableView>
+
+                    <HBox spacing="10">
+                        <Button fx:id="btnCancelarReserva" disable="true" onAction="#cancelarReserva" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="❌ Cancelar Reserva" />
+                        <Button fx:id="btnDetalhesReserva" disable="true" onAction="#verDetalhesReserva" style="-fx-background-color: #3498db; -fx-text-fill: white;" text="📋 Ver Detalhes" />
+                    </HBox>
+                </VBox>
+            </Tab>
+
+            <Tab fx:id="tabNovaReserva" text="Nova Reserva">
+                <ScrollPane fitToWidth="true">
+                    <VBox spacing="20" style="-fx-padding: 30;">
+                        <Label style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Nova Reserva" />
+
+                        <GridPane hgap="15" style="-fx-padding: 20;" vgap="15">
+                            <Label style="-fx-font-weight: bold;" text="Quadra:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <ComboBox fx:id="comboQuadras" style="-fx-pref-width: 250;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                            <Label style="-fx-font-weight: bold;" text="Data:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <DatePicker fx:id="datePickerReserva" style="-fx-pref-width: 250;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                            <Label style="-fx-font-weight: bold;" text="Hora Início:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <ComboBox fx:id="comboHoraInicio" style="-fx-pref-width: 250;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                            <Label style="-fx-font-weight: bold;" text="Hora Fim:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                            <ComboBox fx:id="comboHoraFim" style="-fx-pref-width: 250;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                     <columnConstraints>
+                        <ColumnConstraints />
+                        <ColumnConstraints />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+                        </GridPane>
+
+                        <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: #d5edda; -fx-background-radius: 10;">
+                            <Label style="-fx-font-weight: bold; -fx-font-size: 16;" text="Resumo da Reserva" />
+                            <HBox spacing="10">
+                                <Label style="-fx-font-weight: bold;" text="Quadra:" />
+                                <Label fx:id="labelResumoQuadra" text="-" />
+                            </HBox>
+                            <HBox spacing="10">
+                                <Label style="-fx-font-weight: bold;" text="Data:" />
+                                <Label fx:id="labelResumoData" text="-" />
+                            </HBox>
+                            <HBox spacing="10">
+                                <Label style="-fx-font-weight: bold;" text="Horário:" />
+                                <Label fx:id="labelResumoHorario" text="-" />
+                            </HBox>
+                            <HBox spacing="10">
+                                <Label style="-fx-font-weight: bold;" text="Duração:" />
+                                <Label fx:id="labelResumoDuracao" text="-" />
+                            </HBox>
+                            <HBox spacing="10">
+                                <Label style="-fx-font-weight: bold;" text="Valor:" />
+                                <Label fx:id="labelResumoValor" style="-fx-text-fill: #27ae60; -fx-font-weight: bold;" text="R$ 0,00" />
+                            </HBox>
+                        </VBox>
+
+                        <Button onAction="#fazerReserva" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-pref-width: 180;" text="✅ Fazer Reserva" />
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <Tab fx:id="tabMeuPerfil" text="👤 Meu Perfil">
+                <ScrollPane fitToWidth="true">
+                    <VBox spacing="20" style="-fx-padding: 30;">
+                        <Label style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Meu Perfil" />
+
+                        <HBox alignment="TOP_LEFT" spacing="30">
+                            <VBox alignment="TOP_CENTER" prefHeight="429.0" prefWidth="140.0" spacing="15">
+                                <Label style="-fx-font-size: 60; -fx-padding: 30; -fx-background-color: #bdc3c7; -fx-background-radius: 60;" text="👤" />
+                                <Button onAction="#alterarFotoPerfil" style="-fx-background-color: #1F64BF; -fx-text-fill: white; -fx-font-weight: bold;" text="Alterar Foto" />
+                            </VBox>
+
+                            <VBox spacing="20">
+                                <VBox spacing="15" style="-fx-padding: 20; -fx-background-color: #ecf0f1; -fx-background-radius: 10;">
+                                    <Label style="-fx-font-weight: bold; -fx-font-size: 16;" text="Dados Pessoais" />
+
+                                    <GridPane hgap="15" vgap="15">
+                                        <Label style="-fx-font-weight: bold;" text="Nome Completo:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                        <TextField fx:id="txtNome" style="-fx-pref-width: 300;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                        <Label style="-fx-font-weight: bold;" text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <TextField fx:id="txtEmail" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                        <Label style="-fx-font-weight: bold;" text="Telefone:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                        <TextField fx:id="txtTelefone" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                        <Label style="-fx-font-weight: bold;" text="CPF:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                        <TextField fx:id="txtCPF" style="-fx-pref-width: 200;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              <columnConstraints>
+                                 <ColumnConstraints />
+                                 <ColumnConstraints />
+                              </columnConstraints>
+                              <rowConstraints>
+                                 <RowConstraints />
+                                 <RowConstraints />
+                                 <RowConstraints />
+                                 <RowConstraints />
+                              </rowConstraints>
+                                    </GridPane>
+                                </VBox>
+
+                                <VBox spacing="15" style="-fx-padding: 20; -fx-background-color: #ecf0f1; -fx-background-radius: 10;">
+                                    <Label style="-fx-font-weight: bold; -fx-font-size: 16;" text="Alterar Senha" />
+
+                                    <GridPane hgap="15" prefHeight="54.0" prefWidth="412.0" vgap="15">
+
+                                        <Label style="-fx-font-weight: bold;" text="Nova Senha:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <PasswordField fx:id="pfNovaSenha" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                        <Label style="-fx-font-weight: bold;" text="Confirmar Senha:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                        <PasswordField fx:id="pfConfirmarSenha" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <columnConstraints>
+                                 <ColumnConstraints />
+                                 <ColumnConstraints />
+                              </columnConstraints>
+                              <rowConstraints>
+                                 <RowConstraints />
+                                 <RowConstraints />
+                                 <RowConstraints />
+                              </rowConstraints>
+                              <padding>
+                                 <Insets bottom="20.0" />
+                              </padding>
+                                    </GridPane>
+
+                                    <Button onAction="#alterarSenha" style="-fx-background-color: #1F64BF; -fx-text-fill: white; -fx-pref-width: 150;" text="🔐 Alterar Senha" />
+                                </VBox>
+                            </VBox>
+                        </HBox>
+
+                        <HBox alignment="CENTER" spacing="15">
+                            <Button onAction="#salvarPerfil" style="-fx-background-color: #1F64BF; -fx-text-fill: white; -fx-font-weight: bold; -fx-pref-width: 180;" text="💾 Salvar Alterações" />
+
+                            <Button onAction="#sairDaConta" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-pref-width: 150;" text="🚪 Sair da Conta" />
+                        </HBox>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+</BorderPane>
